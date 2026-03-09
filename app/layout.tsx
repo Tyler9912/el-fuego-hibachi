@@ -1,43 +1,39 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Manrope } from 'next/font/google';
-import { getUser, getTeamForUser } from '@/lib/db/queries';
-import { SWRConfig } from 'swr';
+import { Manrope, Playfair_Display } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'Next.js SaaS Starter',
-  description: 'Get started quickly with Next.js, Postgres, and Stripe.'
+  title: 'Thai Garden | Authentic Thai Cuisine',
+  description:
+    'Experience the rich flavors and vibrant culture of Thailand. Fresh ingredients, family recipes, and warm hospitality in every dish.',
+  keywords: 'Thai restaurant, Thai food, authentic Thai cuisine, Thai Garden',
 };
 
 export const viewport: Viewport = {
-  maximumScale: 1
+  maximumScale: 1,
 };
 
-const manrope = Manrope({ subsets: ['latin'] });
+// Body font — clean modern sans-serif
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+});
+
+// Heading font — elegant serif for the restaurant feel
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
+});
 
 export default function RootLayout({
-  children
+  children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`bg-white dark:bg-gray-950 text-black dark:text-white ${manrope.className}`}
-    >
-      <body className="min-h-[100dvh] bg-gray-50">
-        <SWRConfig
-          value={{
-            fallback: {
-              // We do NOT await here
-              // Only components that read this data will suspend
-              '/api/user': getUser(),
-              '/api/team': getTeamForUser()
-            }
-          }}
-        >
-          {children}
-        </SWRConfig>
+    <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
+      <body className="min-h-[100dvh] bg-[#FFFDF9] text-[#1C0F07] antialiased">
+        {children}
       </body>
     </html>
   );

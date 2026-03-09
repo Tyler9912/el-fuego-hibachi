@@ -1,130 +1,418 @@
-import { Button } from '@/components/ui/button';
-import { ArrowRight, CreditCard, Database } from 'lucide-react';
-import { Terminal } from './terminal';
+// Home page — hero, info bar, featured dishes, story teaser, reviews, gallery preview, CTA
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { Star, MapPin, Clock, Phone, ArrowRight, ChevronRight } from 'lucide-react';
+
+// TODO: Replace with your real Yelp business page URL
+const YELP_URL = 'https://yelp.com';
+
+// ── Reviews ── Replace with your real reviews from Yelp / Google ──────────
+const reviews = [
+  {
+    id: 1,
+    name: 'Sarah M.',
+    rating: 5,
+    date: 'March 2025',
+    text: "Absolutely the best Thai food I've had outside of Bangkok. The Tom Kha Gai is creamy and perfectly balanced, and the Pad Thai is the real deal — not the Americanized version. The staff makes you feel like family.",
+    source: 'Yelp',
+  },
+  {
+    id: 2,
+    name: 'James T.',
+    rating: 5,
+    date: 'February 2025',
+    text: "We've been coming here for 10 years and the quality never drops. The massaman curry is rich and slow-cooked — you can taste the love in every bite. Highly recommend the pineapple fried rice too.",
+    source: 'Google',
+  },
+  {
+    id: 3,
+    name: 'Lisa K.',
+    rating: 5,
+    date: 'January 2025',
+    text: "Hidden gem! The whole fish is a showstopper — crispy outside, flaky inside, and that sauce is incredible. The atmosphere is warm and cozy, perfect for date night or family dinners.",
+    source: 'Yelp',
+  },
+];
+
+// ── Featured dishes ── Replace image URLs with your own photos ────────────
+// Place your photos in /public/images/ and use "/images/your-photo.jpg"
+const featuredDishes = [
+  {
+    name: 'Tom Kha Gai',
+    description: 'Creamy coconut milk soup with chicken, galangal & lemongrass',
+    price: '$12.95',
+    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',
+  },
+  {
+    name: 'Pad Thai',
+    description: 'Wok-tossed rice noodles with egg, peanuts & tamarind sauce',
+    price: '$15.95',
+    image: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80',
+  },
+  {
+    name: 'Massaman Curry',
+    description: 'Slow-cooked beef, potatoes & peanuts in aromatic curry',
+    price: '$18.95',
+    image: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&q=80',
+  },
+];
+
+// Gallery preview photos — replace with your own
+const galleryPreviews = [
+  { src: 'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=600&q=80', alt: 'Thai curry', tall: true },
+  { src: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80', alt: 'Pad Thai', tall: false },
+  { src: 'https://images.unsplash.com/photo-1556909211-36987daf7b4d?w=600&q=80', alt: 'Restaurant ambiance', tall: false },
+  { src: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80', alt: 'Thai spices', tall: false },
+  { src: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80', alt: 'Thai dish', tall: true },
+  { src: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80', alt: 'Tom Yum soup', tall: false },
+];
+
+const YelpIcon = () => (
+  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21.111 18.226c-.141.969-2.119 3.483-3.029 3.847-.311.124-.611.094-.85-.09-.154-.12-.314-.365-2.447-3.827l-.633-1.032c-.203-.332-.154-.76.124-1.07.277-.31.683-.417 1.029-.292l1.154.411c3.712 1.316 3.912 1.436 4.037 1.574.248.28.263.621.015 1.479zm-7.27-6.418c-.123-.425.08-.871.488-1.079l.001-.001 1.098-.554c3.564-1.795 3.78-1.847 3.965-1.802.346.086.572.378.624.819.121.987-.983 3.898-1.678 4.522-.238.215-.519.277-.79.172-.168-.066-.376-.231-3.256-2.612l-.839-.695c-.263-.218-.49-.345-.613-.77zm-5.055 8.983c-.097 1.018-1.063 1.552-2.121 1.2C5.445 21.5 3.31 19.151 2.73 17.955c-.157-.319-.143-.635.045-.881.121-.161.327-.296 4.096-1.67l1.124-.41c.363-.133.767-.007 1.021.319.254.326.27.762.04 1.082l-.68.923c-1.146 1.545-1.328 1.858-1.39 2.473zm-5.32-8.574c-1.001-.36-1.305-1.396-.806-2.396.97-1.96 3.43-4.012 4.763-4.313.358-.081.692.011.907.254.14.16.254.41.358 3.87l.036 1.196c.012.389-.219.746-.588.912-.37.166-.788.09-1.07-.193l-.871-.875c-2.813-2.824-3.04-2.974-3.191-3.021zM8.617 3.34C8.974 2.427 9.994 2.101 11 2.52c1.93.8 3.88 3.278 4.074 4.638.056.385-.065.716-.317.906-.164.124-.4.204-3.868-.16l-1.195-.123c-.387-.04-.702-.298-.804-.659-.103-.361.012-.755.299-.993l.916-.753C12.25 3.814 12.467 3.62 12.45 3c0 0-1.66.165-3.833.34z" />
+  </svg>
+);
+
+function StarRating({ rating }: { rating: number }) {
+  return (
+    <div className="flex gap-0.5">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star
+          key={i}
+          className={`h-4 w-4 ${i < rating ? 'fill-[#C9963C] text-[#C9963C]' : 'text-gray-300'}`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
-    <main>
-      <section className="py-20">
+    <>
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  HERO                                                      */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="relative h-screen min-h-[600px] flex items-end">
+        {/* Background — replace with your best food/restaurant photo */}
+        <Image
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80"
+          alt="Beautiful spread of authentic Thai dishes"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 hero-overlay" />
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 md:pb-28">
+          <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-4">
+            Authentic · Traditional · Heartfelt
+          </p>
+          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold leading-tight max-w-3xl">
+            A Taste of
+            <br />
+            <span className="text-[#C9963C]">Thailand</span>,
+            <br />
+            at Home.
+          </h1>
+          <p className="mt-6 text-white/80 text-lg sm:text-xl max-w-xl leading-relaxed">
+            Family recipes passed down through generations, crafted fresh every day
+            with the finest ingredients.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/menu"
+              className="inline-flex items-center gap-2 bg-[#8B1A1A] hover:bg-[#A52020] text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
+            >
+              View Our Menu <ArrowRight className="h-5 w-5" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-all duration-200 text-base"
+            >
+              Reserve a Table
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  QUICK INFO BAR                                            */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="bg-[#1C0F07] text-white py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-            <div className="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
-              <h1 className="text-4xl font-bold text-gray-900 tracking-tight sm:text-5xl md:text-6xl">
-                Build Your SaaS
-                <span className="block text-orange-500">Faster Than Ever</span>
-              </h1>
-              <p className="mt-3 text-base text-gray-500 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
-                Launch your SaaS product in record time with our powerful,
-                ready-to-use template. Packed with modern technologies and
-                essential integrations.
-              </p>
-              <div className="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0">
-                <a
-                  href="https://vercel.com/templates/next.js/next-js-saas-starter"
-                  target="_blank"
-                >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg rounded-full"
-                  >
-                    Deploy your own
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
+            <div className="flex items-center justify-center sm:justify-start gap-3">
+              <MapPin className="h-5 w-5 text-[#C9963C] shrink-0" />
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider">Location</p>
+                {/* TODO: Replace with your real address */}
+                <p className="text-sm text-white/90 font-medium">123 Main Street, Anytown CA</p>
+              </div>
+            </div>
+            <div className="flex items-center justify-center sm:justify-start gap-3">
+              <Clock className="h-5 w-5 text-[#C9963C] shrink-0" />
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider">Hours Today</p>
+                <p className="text-sm text-white/90 font-medium">11:00 AM – 10:00 PM</p>
+              </div>
+            </div>
+            <div className="flex items-center justify-center sm:justify-start gap-3">
+              <Phone className="h-5 w-5 text-[#C9963C] shrink-0" />
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider">Reservations</p>
+                {/* TODO: Replace with your real phone number */}
+                <a href="tel:+15551234567" className="text-sm text-white/90 font-medium hover:text-[#C9963C] transition-colors">
+                  (555) 123-4567
                 </a>
               </div>
             </div>
-            <div className="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center">
-              <Terminal />
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-white w-full">
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  FEATURED DISHES                                           */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="py-20 lg:py-28 bg-[#FFFDF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-3 lg:gap-8">
-            <div>
-              <div className="flex items-center justify-center h-12 w-12 rounded-md bg-orange-500 text-white">
-                <svg viewBox="0 0 24 24" className="h-6 w-6">
-                  <path
-                    fill="currentColor"
-                    d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+          <div className="text-center mb-14">
+            <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-3">
+              Chef's Selection
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold mb-4">
+              Guest Favorites
+            </h2>
+            <div className="gold-divider max-w-xs mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {featuredDishes.map((dish) => (
+              <div
+                key={dish.name}
+                className="group rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300"
+              >
+                <div className="img-zoom-wrap aspect-[4/3] relative">
+                  <Image
+                    src={dish.image}
+                    alt={dish.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                </svg>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-serif text-xl font-bold text-[#1C0F07]">{dish.name}</h3>
+                    <span className="shrink-0 text-[#8B1A1A] font-semibold text-sm mt-1">{dish.price}</span>
+                  </div>
+                  <p className="mt-2 text-[#5C3D28]/70 text-sm leading-relaxed">{dish.description}</p>
+                </div>
               </div>
-              <div className="mt-5">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Next.js and React
-                </h2>
-                <p className="mt-2 text-base text-gray-500">
-                  Leverage the power of modern web technologies for optimal
-                  performance and developer experience.
-                </p>
-              </div>
-            </div>
+            ))}
+          </div>
 
-            <div className="mt-10 lg:mt-0">
-              <div className="flex items-center justify-center h-12 w-12 rounded-md bg-orange-500 text-white">
-                <Database className="h-6 w-6" />
-              </div>
-              <div className="mt-5">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Postgres and Drizzle ORM
-                </h2>
-                <p className="mt-2 text-base text-gray-500">
-                  Robust database solution with an intuitive ORM for efficient
-                  data management and scalability.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-10 lg:mt-0">
-              <div className="flex items-center justify-center h-12 w-12 rounded-md bg-orange-500 text-white">
-                <CreditCard className="h-6 w-6" />
-              </div>
-              <div className="mt-5">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Stripe Integration
-                </h2>
-                <p className="mt-2 text-base text-gray-500">
-                  Seamless payment processing and subscription management with
-                  industry-leading Stripe integration.
-                </p>
-              </div>
-            </div>
+          <div className="text-center mt-12">
+            <Link
+              href="/menu"
+              className="inline-flex items-center gap-2 text-[#8B1A1A] font-semibold hover:text-[#A52020] transition-colors duration-200 text-base"
+            >
+              Explore the Full Menu <ChevronRight className="h-5 w-5" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  OUR STORY TEASER                                          */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="py-20 lg:py-28 bg-[#1C0F07] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                Ready to launch your SaaS?
-              </h2>
-              <p className="mt-3 max-w-3xl text-lg text-gray-500">
-                Our template provides everything you need to get your SaaS up
-                and running quickly. Don't waste time on boilerplate - focus on
-                what makes your product unique.
+              <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-4">
+                Our Story
               </p>
+              <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold leading-snug mb-6">
+                A Family Recipe,
+                <br />
+                <span className="text-[#C9963C]">Two Decades</span> Strong.
+              </h2>
+              <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-4">
+                Thai Garden was born from a suitcase of spices, a grandmother's handwritten recipe book,
+                and an unshakeable belief that food is how we love each other.
+              </p>
+              <p className="text-white/55 text-base leading-relaxed mb-8">
+                When Malee and Somchai opened our doors in 2005, they brought with them the flavors of
+                Chiang Mai — not just the recipes, but the spirit of Thai hospitality. Today, their
+                children carry that tradition forward, one bowl at a time.
+              </p>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 bg-[#C9963C] hover:bg-[#B8852E] text-[#1C0F07] font-semibold px-7 py-3.5 rounded-full transition-colors duration-200"
+              >
+                Read Our Full Story <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <div className="mt-8 lg:mt-0 flex justify-center lg:justify-end">
-              <a href="https://github.com/nextjs/saas-starter" target="_blank">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-lg rounded-full"
-                >
-                  View the code
-                  <ArrowRight className="ml-3 h-6 w-6" />
-                </Button>
-              </a>
+
+            {/* Photo with floating quote */}
+            <div className="relative h-[400px] lg:h-[520px]">
+              <div className="img-zoom-wrap absolute inset-0 rounded-2xl overflow-hidden">
+                <Image
+                  src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+                  alt="Restaurant interior with warm lighting"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1C0F07]/60 to-transparent" />
+              </div>
+              <div className="absolute bottom-6 left-6 right-6 bg-[#1C0F07]/90 backdrop-blur-sm rounded-xl p-5 border border-[#C9963C]/30">
+                <p className="font-serif text-[#C9963C] text-lg font-bold mb-1">"Cooking with love."</p>
+                <p className="text-white/60 text-sm">— Malee, Founder</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
-    </main>
+
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  REVIEWS                                                   */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="py-20 lg:py-28 bg-[#FEF3E2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <p className="text-[#8B1A1A] text-sm font-medium tracking-[0.3em] uppercase mb-3">
+              What Guests Say
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold mb-4">
+              Loved by the Community
+            </h2>
+            <div className="flex items-center justify-center gap-2 mt-4">
+              <StarRating rating={5} />
+              <span className="text-[#1C0F07]/55 text-sm font-medium">4.9 out of 5 · 300+ reviews</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {reviews.map((review) => (
+              <div
+                key={review.id}
+                className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col"
+              >
+                <StarRating rating={review.rating} />
+                <p className="mt-4 text-[#1C0F07]/75 text-sm leading-relaxed flex-1 italic">
+                  "{review.text}"
+                </p>
+                <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold text-[#1C0F07] text-sm">{review.name}</p>
+                    <p className="text-[#1C0F07]/40 text-xs">{review.date}</p>
+                  </div>
+                  <span className="text-xs font-medium text-[#8B1A1A] bg-[#8B1A1A]/10 px-3 py-1 rounded-full">
+                    {review.source}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <a
+              href={YELP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#D32323] hover:bg-[#BF1E1E] text-white font-semibold px-8 py-4 rounded-full transition-colors duration-200 text-sm"
+            >
+              <YelpIcon />
+              Read All Reviews on Yelp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  GALLERY PREVIEW                                           */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="py-20 lg:py-28 bg-[#FFFDF9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-3">
+              Experience
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold">
+              See it to believe it
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 lg:gap-4">
+            {galleryPreviews.map((photo, i) => (
+              <div
+                key={i}
+                className={`img-zoom-wrap relative rounded-xl overflow-hidden ${
+                  photo.tall ? 'row-span-2' : ''
+                }`}
+                style={{ height: photo.tall ? '420px' : '200px' }}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 text-[#8B1A1A] font-semibold hover:text-[#A52020] transition-colors duration-200"
+            >
+              View Full Gallery <ChevronRight className="h-5 w-5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════ */}
+      {/*  FINAL CTA                                                 */}
+      {/* ══════════════════════════════════════════════════════════ */}
+      <section className="relative py-24 overflow-hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+          alt="Restaurant ambiance"
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-[#1C0F07]/82" />
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold mb-4">
+            Ready for an Unforgettable Evening?
+          </h2>
+          <p className="text-white/70 text-lg mb-8">
+            Reserve your table and let us take care of the rest.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-[#C9963C] hover:bg-[#B8852E] text-[#1C0F07] font-bold px-8 py-4 rounded-full transition-colors duration-200"
+            >
+              Make a Reservation
+            </Link>
+            <a
+              href="tel:+15551234567"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-colors duration-200"
+            >
+              <Phone className="h-4 w-4" />
+              (555) 123-4567
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

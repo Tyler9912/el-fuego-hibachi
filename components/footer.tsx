@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { UtensilsCrossed, MapPin, Phone, Clock } from 'lucide-react';
 
-// TODO: Replace with your real Yelp business page URL
-const YELP_URL = 'https://yelp.com';
+const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
 
 const YelpIcon = () => (
   <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -25,11 +24,11 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <UtensilsCrossed className="h-6 w-6 text-[#C9963C]" />
-              <span className="font-serif text-xl font-bold">Thai Garden</span>
+              <span className="font-serif text-xl font-bold">DE Thai Kitchen 2</span>
             </div>
             <p className="text-white/55 text-sm leading-relaxed">
-              Bringing the warmth and richness of Thailand to your table since 2005.
-              Every dish tells a story of family, tradition, and love.
+              Authentic Thai food in the heart of Las Vegas.
+              Bold flavors, fresh ingredients, and warm hospitality every day.
             </p>
           </div>
 
@@ -63,15 +62,8 @@ export default function Footer() {
               <li className="flex items-start gap-2">
                 <Clock className="h-4 w-4 mt-0.5 text-[#C9963C] shrink-0" />
                 <div>
-                  <p className="text-white/80 font-medium">Mon – Fri</p>
-                  <p>11:00 AM – 10:00 PM</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-2">
-                <Clock className="h-4 w-4 mt-0.5 text-[#C9963C] shrink-0" />
-                <div>
-                  <p className="text-white/80 font-medium">Sat – Sun</p>
-                  <p>12:00 PM – 11:00 PM</p>
+                  <p className="text-white/80 font-medium">Daily</p>
+                  <p>11:00 AM – 9:00 PM</p>
                 </div>
               </li>
             </ul>
@@ -83,14 +75,12 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-white/55">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-[#C9963C] shrink-0" />
-                {/* TODO: Replace with your actual address */}
-                <span>123 Main Street<br />Anytown, CA 90210</span>
+                <span>8174 Las Vegas Blvd S<br />Las Vegas, NV 89123</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-[#C9963C] shrink-0" />
-                {/* TODO: Replace with your actual phone number */}
-                <a href="tel:+15551234567" className="hover:text-[#C9963C] transition-colors">
-                  (555) 123-4567
+                <a href="tel:+17029989475" className="hover:text-[#C9963C] transition-colors">
+                  (702) 998-9475
                 </a>
               </li>
               <li className="pt-2">
@@ -110,8 +100,8 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/35">
-          <p>© {new Date().getFullYear()} Thai Garden Restaurant. All rights reserved.</p>
-          <p>Made with care in California</p>
+          <p>© {new Date().getFullYear()} DE Thai Kitchen 2. All rights reserved.</p>
+          <p>Las Vegas, NV</p>
         </div>
       </div>
     </footer>

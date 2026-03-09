@@ -3,26 +3,23 @@
 import { MapPin, Phone, Clock, Mail, ExternalLink } from 'lucide-react';
 
 export const metadata = {
-  title: 'Contact & Reservations | Thai Garden',
-  description: 'Reserve a table at Thai Garden, find our location, hours, and contact info.',
+  title: 'Contact & Reservations | DE Thai Kitchen 2',
+  description: 'Reserve a table at DE Thai Kitchen 2 in Las Vegas, find our location, hours, and contact info.',
 };
 
-// TODO: Replace with your real Yelp business URL
-const YELP_URL = 'https://yelp.com';
+const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
 
-// TODO: Replace with your real Google Maps embed src
-// Maps → Share → Embed a map → copy the src="" attribute value
 const GOOGLE_MAPS_EMBED =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.5!2d-118.25!3d34.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sThai+Garden+Restaurant!5e0!3m2!1sen!2sus!4v1';
+  'https://maps.google.com/maps?q=8174+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89123&output=embed';
 
 const hours = [
-  { day: 'Monday',    time: '11:00 AM – 10:00 PM' },
-  { day: 'Tuesday',   time: '11:00 AM – 10:00 PM' },
-  { day: 'Wednesday', time: '11:00 AM – 10:00 PM' },
-  { day: 'Thursday',  time: '11:00 AM – 10:00 PM' },
-  { day: 'Friday',    time: '11:00 AM – 11:00 PM' },
-  { day: 'Saturday',  time: '12:00 PM – 11:00 PM' },
-  { day: 'Sunday',    time: '12:00 PM – 10:00 PM' },
+  { day: 'Monday',    time: '11:00 AM – 9:00 PM' },
+  { day: 'Tuesday',   time: '11:00 AM – 9:00 PM' },
+  { day: 'Wednesday', time: '11:00 AM – 9:00 PM' },
+  { day: 'Thursday',  time: '11:00 AM – 9:00 PM' },
+  { day: 'Friday',    time: '11:00 AM – 9:00 PM' },
+  { day: 'Saturday',  time: '11:00 AM – 9:00 PM' },
+  { day: 'Sunday',    time: '11:00 AM – 9:00 PM' },
 ];
 
 const timeSlots = [
@@ -70,12 +67,11 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#1C0F07] text-sm mb-0.5">Address</p>
-                    {/* TODO: Replace with your real address */}
                     <p className="text-[#5C3D28]/70 text-sm">
-                      123 Main Street<br />Anytown, CA 90210
+                      8174 Las Vegas Blvd S<br />Las Vegas, NV 89123
                     </p>
                     <a
-                      href="https://maps.google.com/?q=123+Main+Street+Anytown+CA"
+                      href="https://maps.google.com/?q=8174+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89123"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#8B1A1A] text-xs font-medium mt-1.5 hover:underline"
@@ -90,12 +86,11 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#1C0F07] text-sm mb-0.5">Phone</p>
-                    {/* TODO: Replace with your real phone number */}
                     <a
-                      href="tel:+15551234567"
+                      href="tel:+17029989475"
                       className="text-[#5C3D28]/70 text-sm hover:text-[#8B1A1A] transition-colors"
                     >
-                      (555) 123-4567
+                      (702) 998-9475
                     </a>
                     <p className="text-[#5C3D28]/45 text-xs mt-0.5">Reservations & takeout orders</p>
                   </div>
@@ -106,12 +101,11 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#1C0F07] text-sm mb-0.5">Email</p>
-                    {/* TODO: Replace with your real email */}
                     <a
-                      href="mailto:hello@thaigarden.com"
+                      href="mailto:info@dethaikitchen2.com"
                       className="text-[#5C3D28]/70 text-sm hover:text-[#8B1A1A] transition-colors"
                     >
-                      hello@thaigarden.com
+                      info@dethaikitchen2.com
                     </a>
                   </div>
                 </li>
@@ -271,8 +265,8 @@ export default function ContactPage() {
                 </button>
                 <p className="text-center text-xs text-[#5C3D28]/45">
                   Or call us directly:{' '}
-                  <a href="tel:+15551234567" className="text-[#8B1A1A] hover:underline">
-                    (555) 123-4567
+                  <a href="tel:+17029989475" className="text-[#8B1A1A] hover:underline">
+                    (702) 998-9475
                   </a>
                 </p>
               </form>

@@ -16,8 +16,7 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact'   },
 ];
 
-// TODO: Replace with your real Yelp business page URL
-const YELP_URL = 'https://yelp.com';
+const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled]   = useState(false);
@@ -54,7 +53,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-2 group">
             <UtensilsCrossed className="h-6 w-6 text-[#C9963C] group-hover:rotate-12 transition-transform duration-300" />
             <span className="font-serif text-xl font-bold text-white tracking-wide">
-              Thai Garden
+              DE Thai Kitchen 2
             </span>
           </Link>
 

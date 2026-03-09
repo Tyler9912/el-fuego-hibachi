@@ -3,10 +3,10 @@ import type { Metadata, Viewport } from 'next';
 import { Manrope, Playfair_Display } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'Thai Garden | Authentic Thai Cuisine',
+  title: 'DE Thai Kitchen 2 | Authentic Thai Cuisine — Las Vegas',
   description:
-    'Experience the rich flavors and vibrant culture of Thailand. Fresh ingredients, family recipes, and warm hospitality in every dish.',
-  keywords: 'Thai restaurant, Thai food, authentic Thai cuisine, Thai Garden',
+    'Authentic Thai food in Las Vegas. Fresh ingredients, bold flavors, and warm hospitality at DE Thai Kitchen 2 on Las Vegas Blvd S.',
+  keywords: 'Thai restaurant Las Vegas, DE Thai Kitchen 2, Thai food Las Vegas, authentic Thai cuisine',
 };
 
 export const viewport: Viewport = {

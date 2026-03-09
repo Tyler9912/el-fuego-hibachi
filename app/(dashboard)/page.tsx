@@ -4,8 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Star, MapPin, Clock, Phone, ArrowRight, ChevronRight } from 'lucide-react';
 
-// TODO: Replace with your real Yelp business page URL
-const YELP_URL = 'https://yelp.com';
+const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
 
 // ── Reviews ── Replace with your real reviews from Yelp / Google ──────────
 const reviews = [
@@ -147,24 +146,22 @@ export default function HomePage() {
               <MapPin className="h-5 w-5 text-[#C9963C] shrink-0" />
               <div>
                 <p className="text-xs text-white/50 uppercase tracking-wider">Location</p>
-                {/* TODO: Replace with your real address */}
-                <p className="text-sm text-white/90 font-medium">123 Main Street, Anytown CA</p>
+                <p className="text-sm text-white/90 font-medium">8174 Las Vegas Blvd S, Las Vegas NV</p>
               </div>
             </div>
             <div className="flex items-center justify-center sm:justify-start gap-3">
               <Clock className="h-5 w-5 text-[#C9963C] shrink-0" />
               <div>
                 <p className="text-xs text-white/50 uppercase tracking-wider">Hours Today</p>
-                <p className="text-sm text-white/90 font-medium">11:00 AM – 10:00 PM</p>
+                <p className="text-sm text-white/90 font-medium">11:00 AM – 9:00 PM Daily</p>
               </div>
             </div>
             <div className="flex items-center justify-center sm:justify-start gap-3">
               <Phone className="h-5 w-5 text-[#C9963C] shrink-0" />
               <div>
                 <p className="text-xs text-white/50 uppercase tracking-wider">Reservations</p>
-                {/* TODO: Replace with your real phone number */}
-                <a href="tel:+15551234567" className="text-sm text-white/90 font-medium hover:text-[#C9963C] transition-colors">
-                  (555) 123-4567
+                <a href="tel:+17029989475" className="text-sm text-white/90 font-medium hover:text-[#C9963C] transition-colors">
+                  (702) 998-9475
                 </a>
               </div>
             </div>
@@ -404,11 +401,11 @@ export default function HomePage() {
               Make a Reservation
             </Link>
             <a
-              href="tel:+15551234567"
+              href="tel:+17029989475"
               className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-colors duration-200"
             >
               <Phone className="h-4 w-4" />
-              (555) 123-4567
+              (702) 998-9475
             </a>
           </div>
         </div>

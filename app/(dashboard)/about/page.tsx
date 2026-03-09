@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Heart } from 'lucide-react';
 
 export const metadata = {
-  title: 'Our Story | Thai Garden',
+  title: 'Our Story | DE Thai Kitchen 2',
   description: 'Learn about the family, history, and heart behind Thai Garden restaurant.',
 };
 

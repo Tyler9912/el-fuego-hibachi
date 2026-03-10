@@ -93,8 +93,8 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative h-screen min-h-[600px] flex items-end">
         <Image
-          src="/images/gallery/Feast.jpg"
-          alt="Beautiful spread of authentic Thai dishes"
+          src="/images/gallery/Mural.jpg"
+          alt="DE Thai Kitchen 2 restaurant mural"
           fill
           priority
           className="object-cover object-center"

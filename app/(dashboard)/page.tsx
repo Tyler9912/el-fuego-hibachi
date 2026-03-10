@@ -10,26 +10,26 @@ const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2
 const reviews = [
   {
     id: 1,
-    name: 'Sarah M.',
+    name: 'Nancy Z.',
     rating: 5,
-    date: 'March 2025',
-    text: "Absolutely the best Thai food I've had outside of Bangkok. The Tom Kha Gai is creamy and perfectly balanced, and the Pad Thai is the real deal — not the Americanized version. The staff makes you feel like family.",
+    date: 'Recent',
+    text: "Such a great find. Plenty of parking out front. The service was amazing — waitress was attentive and gave great suggestions. The ambiance was great with some key art pieces. At level 6 the food was the perfect spice. The egg rolls were delicious with great sweet and sour sauce. I am excited to come back and try a different dish.",
     source: 'Yelp',
   },
   {
     id: 2,
-    name: 'James T.',
+    name: 'M B.',
     rating: 5,
-    date: 'February 2025',
-    text: "We've been coming here for 10 years and the quality never drops. The massaman curry is rich and slow-cooked — you can taste the love in every bite. Highly recommend the pineapple fried rice too.",
-    source: 'Google',
+    date: 'Recent',
+    text: "The food is phenomenal. Best Thai I have had. Do not waste your time eating Asian food on the strip — make this your airport adjacent stop. Service was great, music was great, awesome beer list. They bring you a bunch of gummy spicy sauces if you under-shoot on spice. Absolutely worth it.",
+    source: 'Yelp',
   },
   {
     id: 3,
-    name: 'Lisa K.',
+    name: 'Kimberly W.',
     rating: 5,
-    date: 'January 2025',
-    text: "Hidden gem! The whole fish is a showstopper — crispy outside, flaky inside, and that sauce is incredible. The atmosphere is warm and cozy, perfect for date night or family dinners.",
+    date: 'Recent',
+    text: "The food was really good here. We were staying at a hotel nearby and decided to give this place a try — so glad we did! We had Pad Thai, Pad See Ew, garlic pepper chicken, Tom Yum soup, and Tom Kha Gai. All tasted terrific. I wish we lived closer so we could come here more often.",
     source: 'Yelp',
   },
 ];
@@ -37,33 +37,33 @@ const reviews = [
 // ── Featured dishes ── Real DE Thai Kitchen 2 photos ─────────────────────
 const featuredDishes = [
   {
-    name: 'Tom Kha Gai',
-    description: 'Creamy coconut milk soup with chicken, galangal & lemongrass',
-    price: '$12.95',
-    image: '/images/gallery/IMG_2087.jpg',
-  },
-  {
     name: 'Pad Thai',
     description: 'Wok-tossed rice noodles with egg, peanuts & tamarind sauce',
     price: '$15.95',
-    image: '/images/gallery/IMG_2370.jpg',
+    image: '/images/gallery/Pad Thai.jpg',
   },
   {
-    name: 'Massaman Curry',
-    description: 'Slow-cooked beef, potatoes & peanuts in aromatic curry',
-    price: '$18.95',
-    image: '/images/gallery/IMG_1896.jpg',
+    name: 'Kao Soi',
+    description: 'Northern Thai curry noodle soup with crispy egg noodles & coconut milk',
+    price: '$16.95',
+    image: '/images/gallery/Kao Soi.jpg',
+  },
+  {
+    name: 'Mango Sticky Rice',
+    description: 'Sweet sticky rice with fresh mango & coconut cream',
+    price: '$9.95',
+    image: '/images/gallery/Mango Sticky Rice 1.jpg',
   },
 ];
 
 // Gallery preview — 6 real photos from DE Thai Kitchen 2
 const galleryPreviews = [
-  { src: '/images/gallery/IMG_5578.jpg', alt: 'DE Thai Kitchen 2', tall: true  },
-  { src: '/images/gallery/IMG_6081.jpg', alt: 'DE Thai Kitchen 2', tall: false },
-  { src: '/images/gallery/IMG_6351.jpg', alt: 'DE Thai Kitchen 2', tall: false },
-  { src: '/images/gallery/IMG_6582.jpg', alt: 'DE Thai Kitchen 2', tall: false },
-  { src: '/images/gallery/IMG_7071.jpg', alt: 'DE Thai Kitchen 2', tall: true  },
-  { src: '/images/gallery/IMG_9135.jpg', alt: 'DE Thai Kitchen 2', tall: false },
+  { src: '/images/gallery/Boat Noodle, Crying tiger, pad thai shrimnp.jpg', alt: 'DE Thai Kitchen 2 spread', tall: true  },
+  { src: '/images/gallery/Chicken Satay 1.jpg',   alt: 'Chicken Satay',   tall: false },
+  { src: '/images/gallery/Interior Ambiance.jpg', alt: 'Restaurant interior', tall: false },
+  { src: '/images/gallery/Papaya Salad.jpg',      alt: 'Papaya Salad',    tall: false },
+  { src: '/images/gallery/Curry, Rice, Noodle.jpg', alt: 'Curry dishes',  tall: true  },
+  { src: '/images/gallery/DE after dark.jpg',     alt: 'DE Thai at night', tall: false },
 ];
 
 const YelpIcon = () => (
@@ -93,7 +93,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative h-screen min-h-[600px] flex items-end">
         <Image
-          src="/images/gallery/IMG_5577.jpg"
+          src="/images/gallery/Feast.jpg"
           alt="Beautiful spread of authentic Thai dishes"
           fill
           priority
@@ -144,7 +144,7 @@ export default function HomePage() {
               <MapPin className="h-5 w-5 text-[#C9963C] shrink-0" />
               <div>
                 <p className="text-xs text-white/50 uppercase tracking-wider">Location</p>
-                <p className="text-sm text-white/90 font-medium">8174 Las Vegas Blvd S, Las Vegas NV</p>
+                <p className="text-sm text-white/90 font-medium">8174 S Las Vegas Blvd Ste 108, Las Vegas NV</p>
               </div>
             </div>
             <div className="flex items-center justify-center sm:justify-start gap-3">
@@ -255,7 +255,7 @@ export default function HomePage() {
             <div className="relative h-[400px] lg:h-[520px]">
               <div className="img-zoom-wrap absolute inset-0 rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/gallery/IMG_3606.jpg"
+                  src="/images/gallery/Ambiance 3.jpg"
                   alt="Restaurant interior with warm lighting"
                   fill
                   className="object-cover"
@@ -377,7 +377,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative py-24 overflow-hidden">
         <Image
-          src="/images/gallery/IMG_8280.jpg"
+          src="/images/gallery/DE at night.jpg"
           alt="Restaurant ambiance"
           fill
           className="object-cover"

@@ -75,7 +75,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-white/55">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-[#C9963C] shrink-0" />
-                <span>8174 Las Vegas Blvd S<br />Las Vegas, NV 89123</span>
+                <span>8174 S Las Vegas Blvd Ste 108<br />Las Vegas, NV 89123</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-[#C9963C] shrink-0" />

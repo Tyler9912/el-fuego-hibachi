@@ -10,7 +10,7 @@ export const metadata = {
 const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
 
 const GOOGLE_MAPS_EMBED =
-  'https://maps.google.com/maps?q=8174+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89123&output=embed';
+  'https://maps.google.com/maps?q=8174+S+Las+Vegas+Blvd+Ste+108,+Las+Vegas,+NV+89123&output=embed';
 
 const hours = [
   { day: 'Monday',    time: '11:00 AM – 9:00 PM' },
@@ -68,10 +68,10 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-[#1C0F07] text-sm mb-0.5">Address</p>
                     <p className="text-[#5C3D28]/70 text-sm">
-                      8174 Las Vegas Blvd S<br />Las Vegas, NV 89123
+                      8174 S Las Vegas Blvd Ste 108<br />Las Vegas, NV 89123
                     </p>
                     <a
-                      href="https://maps.google.com/?q=8174+Las+Vegas+Blvd+S,+Las+Vegas,+NV+89123"
+                      href="https://maps.google.com/?q=8174+S+Las+Vegas+Blvd+Ste+108,+Las+Vegas,+NV+89123"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#8B1A1A] text-xs font-medium mt-1.5 hover:underline"

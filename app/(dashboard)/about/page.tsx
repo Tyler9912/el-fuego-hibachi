@@ -64,7 +64,7 @@ export default function AboutPage() {
       {/* ── Hero ─────────────────────────────────────────────────── */}
       <section className="relative h-[55vh] min-h-[400px] flex items-end">
         <Image
-          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+          src="/images/gallery/IMG_3614.jpg"
           alt="Warm restaurant interior"
           fill
           priority
@@ -89,7 +89,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="img-zoom-wrap relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80"
+                src="/images/gallery/IMG_7075.jpg"
                 alt="Chef preparing Thai food with care"
                 fill
                 className="object-cover"
@@ -191,9 +191,9 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-3 gap-3">
             {[
-              'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=600&q=80',
-              'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80',
-              'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80',
+              '/images/gallery/IMG_6583.jpg',
+              '/images/gallery/IMG_6947.jpg',
+              '/images/gallery/IMG_7238.jpg',
             ].map((src, i) => (
               <div key={i} className="img-zoom-wrap relative aspect-[4/3] rounded-xl overflow-hidden">
                 <Image

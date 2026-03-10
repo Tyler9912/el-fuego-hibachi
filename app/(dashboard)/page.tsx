@@ -34,37 +34,36 @@ const reviews = [
   },
 ];
 
-// ── Featured dishes ── Replace image URLs with your own photos ────────────
-// Place your photos in /public/images/ and use "/images/your-photo.jpg"
+// ── Featured dishes ── Real DE Thai Kitchen 2 photos ─────────────────────
 const featuredDishes = [
   {
     name: 'Tom Kha Gai',
     description: 'Creamy coconut milk soup with chicken, galangal & lemongrass',
     price: '$12.95',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',
+    image: '/images/gallery/IMG_2087.jpg',
   },
   {
     name: 'Pad Thai',
     description: 'Wok-tossed rice noodles with egg, peanuts & tamarind sauce',
     price: '$15.95',
-    image: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80',
+    image: '/images/gallery/IMG_2370.jpg',
   },
   {
     name: 'Massaman Curry',
     description: 'Slow-cooked beef, potatoes & peanuts in aromatic curry',
     price: '$18.95',
-    image: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&q=80',
+    image: '/images/gallery/IMG_1896.jpg',
   },
 ];
 
-// Gallery preview photos — replace with your own
+// Gallery preview — 6 real photos from DE Thai Kitchen 2
 const galleryPreviews = [
-  { src: 'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=600&q=80', alt: 'Thai curry', tall: true },
-  { src: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80', alt: 'Pad Thai', tall: false },
-  { src: 'https://images.unsplash.com/photo-1556909211-36987daf7b4d?w=600&q=80', alt: 'Restaurant ambiance', tall: false },
-  { src: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80', alt: 'Thai spices', tall: false },
-  { src: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80', alt: 'Thai dish', tall: true },
-  { src: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80', alt: 'Tom Yum soup', tall: false },
+  { src: '/images/gallery/IMG_5578.jpg', alt: 'DE Thai Kitchen 2', tall: true  },
+  { src: '/images/gallery/IMG_6081.jpg', alt: 'DE Thai Kitchen 2', tall: false },
+  { src: '/images/gallery/IMG_6351.jpg', alt: 'DE Thai Kitchen 2', tall: false },
+  { src: '/images/gallery/IMG_6582.jpg', alt: 'DE Thai Kitchen 2', tall: false },
+  { src: '/images/gallery/IMG_7071.jpg', alt: 'DE Thai Kitchen 2', tall: true  },
+  { src: '/images/gallery/IMG_9135.jpg', alt: 'DE Thai Kitchen 2', tall: false },
 ];
 
 const YelpIcon = () => (
@@ -93,9 +92,8 @@ export default function HomePage() {
       {/*  HERO                                                      */}
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative h-screen min-h-[600px] flex items-end">
-        {/* Background — replace with your best food/restaurant photo */}
         <Image
-          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80"
+          src="/images/gallery/IMG_5577.jpg"
           alt="Beautiful spread of authentic Thai dishes"
           fill
           priority
@@ -257,7 +255,7 @@ export default function HomePage() {
             <div className="relative h-[400px] lg:h-[520px]">
               <div className="img-zoom-wrap absolute inset-0 rounded-2xl overflow-hidden">
                 <Image
-                  src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+                  src="/images/gallery/IMG_3606.jpg"
                   alt="Restaurant interior with warm lighting"
                   fill
                   className="object-cover"
@@ -379,7 +377,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative py-24 overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+          src="/images/gallery/IMG_8280.jpg"
           alt="Restaurant ambiance"
           fill
           className="object-cover"

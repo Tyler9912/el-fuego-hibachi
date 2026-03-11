@@ -230,18 +230,19 @@ export default function HomePage() {
                 Our Story
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold leading-snug mb-6">
-                A Family Recipe,
+                Four Regions of Thailand,
                 <br />
-                <span className="text-[#C9963C]">Two Decades</span> Strong.
+                <span className="text-[#C9963C]">One Kitchen</span> in Las Vegas.
               </h2>
               <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-4">
-                Thai Garden was born from a suitcase of spices, a grandmother's handwritten recipe book,
-                and an unshakeable belief that food is how we love each other.
+                Chef and owner Jompon Chotikamars grew up crossing Thailand — Bangkok street food,
+                his father's southern cooking from Trang, Isaan summers in Roi Et, and the northern
+                flavors of Lampang near Chiang Mai.
               </p>
               <p className="text-white/55 text-base leading-relaxed mb-8">
-                When Malee and Somchai opened our doors in 2005, they brought with them the flavors of
-                Chiang Mai — not just the recipes, but the spirit of Thai hospitality. Today, their
-                children carry that tradition forward, one bowl at a time.
+                He learned to cook at age five. His grandmother walked him through the local market
+                every morning before school. DE Thai Kitchen 2 is what happens when a lifetime of
+                regional Thai cooking lands in Las Vegas.
               </p>
               <Link
                 href="/about"
@@ -264,8 +265,8 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1C0F07]/60 to-transparent" />
               </div>
               <div className="absolute bottom-6 left-6 right-6 bg-[#1C0F07]/90 backdrop-blur-sm rounded-xl p-5 border border-[#C9963C]/30">
-                <p className="font-serif text-[#C9963C] text-lg font-bold mb-1">"Cooking with love."</p>
-                <p className="text-white/60 text-sm">— Malee, Founder</p>
+                <p className="font-serif text-[#C9963C] text-lg font-bold mb-1">"Every dish comes from a real place."</p>
+                <p className="text-white/60 text-sm">— Jompon Chotikamars, Chef & Owner</p>
               </div>
             </div>
           </div>

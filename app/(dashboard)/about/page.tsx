@@ -1,4 +1,4 @@
-// About / Our Story page — emotional narrative, timeline, values, photo spread
+// About / Our Story page — Jompon Chotikamars's journey across Thailand's regions
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,54 +6,54 @@ import { ArrowRight, Heart } from 'lucide-react';
 
 export const metadata = {
   title: 'Our Story | DE Thai Kitchen 2',
-  description: 'Learn about the family, history, and heart behind Thai Garden restaurant.',
+  description: 'The story of Chef Jompon Chotikamars and the regional Thai flavors that inspired DE Thai Kitchen 2.',
 };
 
-// TODO: Update with your real restaurant history
+// The real journey — Bangkok → Trang → Roi Et → Lampang → Las Vegas
 const timeline = [
   {
-    year: '2002',
-    title: 'A Dream Takes Shape',
-    text: "Malee Srisawat arrived in California with a suitcase full of dried spices, her mother's handwritten recipe notebook, and a dream she was afraid to speak out loud.",
+    year: 'Bangkok',
+    title: 'Two Worlds at the Table',
+    text: "Jompon was born in Bangkok, but the flavors in his home were anything but ordinary. His father hailed from Trang — a southern Thai province near Phuket — which meant every family meal was a bridge between the bold street food of Bangkok and the deeply spiced, coconut-rich traditions of the south.",
   },
   {
-    year: '2005',
-    title: 'Thai Garden Opens',
-    text: "With every baht of savings and the help of friends who became family, Malee and her husband Somchai opened the doors of Thai Garden on a rainy Tuesday in October. Fourteen people came. Every single one returned.",
+    year: 'Age 5',
+    title: 'Learning to Cook',
+    text: "Every morning before school, his grandmother walked him through the local food market, teaching him how to select the freshest ingredients. By age five, his mother and the family nanny had him cooking. Not watching — actually cooking. Those early lessons became the foundation everything else is built on.",
   },
   {
-    year: '2010',
-    title: 'A Community Institution',
-    text: "Five years in, Thai Garden became more than a restaurant — it became a gathering place. Birthdays, anniversaries, first dates. We've been honored to be part of thousands of life stories.",
+    year: 'Roi Et',
+    title: 'Isaan Summers',
+    text: "Jompon spent his summers in Roi Et, a province in northeastern Thailand where his grandmother lived. Far from the city, he explored a lush, wildlife-rich countryside filled with hunting, game, and the earthy, fermented flavors of Isaan cuisine — a food culture that is fiercely its own.",
   },
   {
-    year: '2018',
-    title: 'The Next Generation',
-    text: "Malee and Somchai's children, Priya and Nat, joined the kitchen. They brought new energy while protecting what made Thai Garden special — the recipes, the warmth, the love.",
+    year: 'Age 11',
+    title: 'Northern Horizons',
+    text: "At eleven, he moved again — this time to Lampang in northern Thailand, neighboring Chiang Mai. A completely different climate, culture, and kitchen. The north introduced him to Kao Soi, milder herbs, and mountain-grown ingredients that bear no resemblance to what he grew up with in Bangkok.",
   },
   {
-    year: 'Today',
-    title: 'Still Cooking with Heart',
-    text: "Two decades on, the same care goes into every dish. We still use Malee's mother's curry paste recipe. We still know most of our regulars by name. And we still believe the best ingredient in any meal is the love you put into it.",
+    year: 'Las Vegas',
+    title: 'Every Region, One Menu',
+    text: "DE Thai Kitchen 2 is the result of a life spent moving through Thailand — Bangkok's streets, southern home cooking, Isaan's raw character, and the north's subtlety. What you find on our menu isn't one style of Thai food. It's all of them.",
   },
 ];
 
 const values = [
   {
-    title: 'Authenticity',
-    description: 'We use traditional Thai ingredients — galangal, kaffir lime leaves, holy basil — sourced with care. No shortcuts, ever.',
+    title: 'Regional Authenticity',
+    description: 'Our menu draws from Bangkok, southern Thailand, the Isaan northeast, and the Chiang Mai north — not a single \"Thai food\" stereotype.',
   },
   {
-    title: 'Freshness',
-    description: 'Every sauce, curry paste, and condiment is made in-house daily. Never from a jar.',
+    title: 'Market-Fresh Ingredients',
+    description: 'Jompon grew up going to the market every morning. That habit never left. We cook with the freshest ingredients we can source, every day.',
   },
   {
-    title: 'Community',
-    description: 'We are deeply rooted in this neighborhood. We support local, give back locally, and grow together.',
+    title: 'Spice Done Right',
+    description: 'We respect spice. Our kitchen can dial it up or down, but we never water down the real thing. Just tell your server.',
   },
   {
-    title: 'Family',
-    description: "When you walk through our doors, you are a guest in our home. We take that seriously.",
+    title: 'Homemade at Heart',
+    description: 'From the curry pastes to the sauces, everything that can be made in-house is made in-house. No shortcuts.',
   },
 ];
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
       <section className="relative h-[55vh] min-h-[400px] flex items-end">
         <Image
           src="/images/gallery/Outside Storefront.jpg"
-          alt="Warm restaurant interior"
+          alt="DE Thai Kitchen 2 storefront"
           fill
           priority
           className="object-cover object-center"
@@ -77,8 +77,8 @@ export default function AboutPage() {
             Our Story
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl text-white font-bold">
-            Cooked with Love,
-            <br />Served with Heart.
+            Four Regions.
+            <br />One Kitchen.
           </h1>
         </div>
       </section>
@@ -90,7 +90,7 @@ export default function AboutPage() {
             <div className="img-zoom-wrap relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
               <Image
                 src="/images/gallery/Front Counter.jpg"
-                alt="Chef preparing Thai food with care"
+                alt="Chef Jompon at the front counter"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -99,21 +99,23 @@ export default function AboutPage() {
             <div>
               <Heart className="h-8 w-8 text-[#C9963C] mb-5" />
               <h2 className="font-serif text-3xl sm:text-4xl text-[#1C0F07] font-bold mb-5 leading-snug">
-                Every dish carries a memory from home.
+                A menu shaped by a lifetime of moving through Thailand.
               </h2>
               <p className="text-[#5C3D28]/80 text-base leading-loose mb-4">
-                Growing up in Chiang Mai, food was never just sustenance — it was language.
-                It was how you said "I missed you," "I'm sorry," "I love you." It was how
-                you welcomed a stranger and made them feel like kin.
+                Most Thai restaurants represent one regional style. DE Thai Kitchen 2 represents four.
+                Chef and owner Jompon Chotikamars grew up crossing Thailand — Bangkok's vibrant street food,
+                the bold spiced flavors of the south his father brought from Trang, the earthy Isaan cooking
+                of his summers in Roi Et, and the gentler northern cuisine he discovered when he moved to
+                Lampang at eleven years old.
               </p>
               <p className="text-[#5C3D28]/70 text-base leading-loose mb-4">
-                When Malee Srisawat moved to California in 2002, she carried that belief across
-                the Pacific. Every spice in her suitcase was a piece of home. Every recipe was
-                a thread connecting her to her mother, her grandmother, and the generations before them.
+                He didn't choose to study regional Thai food — he lived it. His grandmother walked him
+                through the local market every morning before school. His mother and nanny taught him
+                to cook at age five. By the time he was a teenager, he had absorbed four distinct
+                food cultures without ever realizing it.
               </p>
               <p className="text-[#5C3D28]/70 text-base leading-loose">
-                Thai Garden is that belief made real — a place where strangers become regulars,
-                and regulars become family.
+                When he opened DE Thai Kitchen 2 in Las Vegas, he put all of it on the menu.
               </p>
             </div>
           </div>
@@ -125,10 +127,10 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-3">
-              Our Journey
+              The Journey
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold">
-              Twenty Years in the Making
+              From Bangkok to Las Vegas
             </h2>
           </div>
 
@@ -139,7 +141,7 @@ export default function AboutPage() {
             <div className="space-y-10">
               {timeline.map((item, i) => (
                 <div key={i} className="flex gap-6 sm:gap-10">
-                  {/* Year badge */}
+                  {/* Location / age badge */}
                   <div className="shrink-0 relative z-10">
                     <div className="w-[72px] h-[72px] rounded-full bg-[#C9963C]/10 border border-[#C9963C]/40 flex items-center justify-center">
                       <span className="font-serif text-[#C9963C] text-xs font-bold text-center leading-tight px-1">
@@ -198,7 +200,7 @@ export default function AboutPage() {
               <div key={i} className="img-zoom-wrap relative aspect-[4/3] rounded-xl overflow-hidden">
                 <Image
                   src={src}
-                  alt={`Thai Garden restaurant photo ${i + 1}`}
+                  alt={`DE Thai Kitchen 2 dish ${i + 1}`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 33vw, 33vw"
@@ -213,10 +215,10 @@ export default function AboutPage() {
       <section className="py-20 bg-[#FEF3E2]">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold mb-4">
-            Come be part of the story.
+            Come taste the whole country.
           </h2>
           <p className="text-[#5C3D28]/70 text-lg mb-8">
-            Every meal is a new chapter. We'd love to share one with you.
+            Every dish on our menu is rooted in a real place and a real memory. We'd love to share them with you.
           </p>
           <Link
             href="/contact"

@@ -165,7 +165,7 @@ export default function ContactPage() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Thai Garden location map"
+                title="DE Thai Kitchen 2 location map"
               />
             </div>
 

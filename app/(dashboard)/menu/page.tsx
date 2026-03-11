@@ -4,7 +4,7 @@ import { menuCategories } from '@/lib/menu-data';
 import { Flame, Leaf } from 'lucide-react';
 
 export const metadata = {
-  title: 'Menu | Thai Garden',
+  title: 'Menu | DE Thai Kitchen 2',
   description:
     'Explore our full menu of authentic Thai dishes — curries, noodles, soups, salads, and more.',
 };
@@ -90,6 +90,15 @@ export default function MenuPage() {
                 </div>
               </div>
 
+              {/* Protein pricing note for stir-fry plates */}
+              {category.note && (
+                <div className="mb-8 bg-[#FEF3E2] border border-[#C9963C]/30 rounded-xl px-5 py-4">
+                  <p className="text-[#5C3D28] text-sm font-medium leading-relaxed whitespace-pre-line">
+                    {category.note}
+                  </p>
+                </div>
+              )}
+
               {/* Items grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
                 {category.items.map((item) => (
@@ -119,10 +128,10 @@ export default function MenuPage() {
                       </p>
                       {item.spice ? <SpiceIndicator level={item.spice} /> : null}
                     </div>
-                    {/* Price */}
+                    {/* Price — use priceDisplay if set, otherwise format the number */}
                     <div className="shrink-0 pt-0.5">
                       <span className="font-bold text-[#8B1A1A] text-base">
-                        ${item.price.toFixed(2)}
+                        {item.priceDisplay ?? `$${item.price.toFixed(2)}`}
                       </span>
                     </div>
                   </div>

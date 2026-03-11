@@ -14,15 +14,21 @@ export const metadata = {
 // wide: true = 2-col × 2-row feature tile
 
 const photos = [
-  // ── Feature spreads ───────────────────────────────────────────────────────
+  // ── Hero shots — shown first ──────────────────────────────────────────────
+  { src: '/images/gallery/DE after dark.jpg',            alt: 'DE Thai after dark',        wide: true  },
+  { src: '/images/gallery/Interior Ambiance.jpg',        alt: 'Restaurant interior',       wide: true  },
+  { src: '/images/gallery/Mural.jpg',                    alt: 'Restaurant mural',          wide: true  },
+  { src: '/images/gallery/Best of Las Vegas.jpg',        alt: 'Best of Las Vegas',         wide: true  },
+  { src: '/images/gallery/Logo Sign, Light Fixture.jpg', alt: 'Sign & light fixture',      wide: true  },
+  { src: '/images/gallery/Outside Storefront.jpg',       alt: 'Storefront',                wide: true  },
+
+  // ── Food spreads ──────────────────────────────────────────────────────────
   { src: '/images/gallery/Feast.jpg',                                        alt: 'Feast spread',              wide: true  },
   { src: '/images/gallery/Boat Noodle, Crying tiger, pad thai shrimnp.jpg',  alt: 'Boat noodle spread',        wide: true  },
   { src: '/images/gallery/Curry, Rice, Noodle.jpg',                          alt: 'Curry, rice & noodles',     wide: true  },
   { src: '/images/gallery/Rice, Noodle, Appetizer.jpg',                      alt: 'Rice, noodle & appetizer',  wide: true  },
   { src: '/images/gallery/3 dishes, Shrimp See Eiw.jpg',                     alt: 'Shrimp Pad See Eiw spread', wide: true  },
   { src: '/images/gallery/Catering.jpg',                                      alt: 'Catering spread',           wide: true  },
-  { src: '/images/gallery/Interior Ambiance.jpg',                             alt: 'Restaurant interior',       wide: true  },
-  { src: '/images/gallery/DE after dark.jpg',                                 alt: 'DE Thai after dark',        wide: true  },
 
   // ── Noodles ───────────────────────────────────────────────────────────────
   { src: '/images/gallery/Pad Thai.jpg',               alt: 'Pad Thai',           wide: false },
@@ -116,7 +122,6 @@ const photos = [
   { src: '/images/gallery/Thai Tea - Sign.jpg',        alt: 'Thai Tea',             wide: false },
 
   // ── Restaurant & ambiance ─────────────────────────────────────────────────
-  { src: '/images/gallery/Outside Storefront.jpg',     alt: 'Storefront',           wide: false },
   { src: '/images/gallery/Front of shop.jpg',          alt: 'Front of shop',        wide: false },
   { src: '/images/gallery/Lobby.jpg',                  alt: 'Lobby',                wide: false },
   { src: '/images/gallery/Front Counter.jpg',          alt: 'Front counter',        wide: false },
@@ -124,13 +129,10 @@ const photos = [
   { src: '/images/gallery/Interior front counter.jpg', alt: 'Interior',             wide: false },
   { src: '/images/gallery/Ambiance 3.jpg',             alt: 'Restaurant ambiance',  wide: false },
   { src: '/images/gallery/DE at night.jpg',            alt: 'DE Thai at night',     wide: false },
-  { src: '/images/gallery/Mural.jpg',                  alt: 'Restaurant mural',     wide: false },
   { src: '/images/gallery/Fish Mural.jpg',             alt: 'Fish mural',           wide: false },
   { src: '/images/gallery/Logo Sign.jpg',              alt: 'Sign',                 wide: false },
-  { src: '/images/gallery/Logo Sign, Light Fixture.jpg', alt: 'Sign & light',      wide: false },
   { src: '/images/gallery/Logo chair.jpg',             alt: 'Branded chair',        wide: false },
   { src: '/images/gallery/Logo sign - box.jpg',        alt: 'Sign box',             wide: false },
-  { src: '/images/gallery/Best of Las Vegas.jpg',      alt: 'Best of Las Vegas',    wide: false },
   { src: '/images/gallery/IMG_6081.jpeg',              alt: 'DE Thai Kitchen 2',    wide: false },
   { src: '/images/gallery/IMG_6947.jpg',               alt: 'DE Thai Kitchen 2',    wide: false },
 ];

@@ -195,7 +195,7 @@ export default function AboutPage() {
             {[
               '/images/gallery/Spicy Basil.jpg',
               '/images/gallery/Pineapple fried rice.jpg',
-              '/images/gallery/Boat Noodle.jpg',
+              '/images/gallery/Boat noodle 1.jpg',
             ].map((src, i) => (
               <div key={i} className="img-zoom-wrap relative aspect-[4/3] rounded-xl overflow-hidden">
                 <Image

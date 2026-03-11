@@ -46,7 +46,7 @@ const featuredDishes = [
     name: 'Kao Soi',
     description: 'Northern Thai curry noodle soup with crispy egg noodles & coconut milk',
     price: '$16.95',
-    image: '/images/gallery/Kao Soi.jpg',
+    image: '/images/gallery/Kao Soi 1.jpg',
   },
   {
     name: 'Mango Sticky Rice',

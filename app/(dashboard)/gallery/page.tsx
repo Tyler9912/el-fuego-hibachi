@@ -25,9 +25,6 @@ const photos = [
   // ── Food spreads ──────────────────────────────────────────────────────────
   { src: '/images/gallery/Feast.jpg',                                        alt: 'Feast spread',              wide: true  },
   { src: '/images/gallery/Boat Noodle, Crying tiger, pad thai shrimnp.jpg',  alt: 'Boat noodle spread',        wide: true  },
-  { src: '/images/gallery/Curry, Rice, Noodle.jpg',                          alt: 'Curry, rice & noodles',     wide: true  },
-  { src: '/images/gallery/Rice, Noodle, Appetizer.jpg',                      alt: 'Rice, noodle & appetizer',  wide: true  },
-  { src: '/images/gallery/3 dishes, Shrimp See Eiw.jpg',                     alt: 'Shrimp Pad See Eiw spread', wide: true  },
   { src: '/images/gallery/Catering.jpg',                                      alt: 'Catering spread',           wide: true  },
 
   // ── Noodles ───────────────────────────────────────────────────────────────

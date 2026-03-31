@@ -2,68 +2,66 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, MapPin, Clock, Phone, ArrowRight, ChevronRight } from 'lucide-react';
+import { Star, MapPin, Clock, Phone, ArrowRight, ChevronRight, Mail } from 'lucide-react';
 
-const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
+const YELP_URL = 'https://www.yelp.com/search?find_desc=El+Fuego+Hibachi&find_loc=Las+Vegas+NV';
 
-// ── Reviews ── Replace with your real reviews from Yelp / Google ──────────
+// ── Reviews ── Placeholder reviews — replace with real ones as they come in ──
 const reviews = [
   {
     id: 1,
-    name: 'Nancy Z.',
+    name: 'Maria R.',
     rating: 5,
     date: 'Recent',
-    text: "Such a great find. Plenty of parking out front. The service was amazing — waitress was attentive and gave great suggestions. The ambiance was great with some key art pieces. At level 6 the food was the perfect spice. The egg rolls were delicious with great sweet and sour sauce. I am excited to come back and try a different dish.",
-    source: 'Yelp',
+    text: "Came in on opening week and was absolutely blown away. The steak was perfectly cooked and the portions are massive. The orange sauce is addictive. Will be back every week.",
+    source: 'Google',
   },
   {
     id: 2,
-    name: 'M B.',
+    name: 'James T.',
     rating: 5,
     date: 'Recent',
-    text: "The food is phenomenal. Best Thai I have had. Do not waste your time eating Asian food on the strip — make this your airport adjacent stop. Service was great, music was great, awesome beer list. They bring you a bunch of gummy spicy sauces if you under-shoot on spice. Absolutely worth it.",
-    source: 'Yelp',
+    text: "If you've had El Fuego Picante's food truck, you already know the quality. This sit-down spot takes it to another level. The hibachi bowl is insane — rich, savory, perfectly seasoned.",
+    source: 'Google',
   },
   {
     id: 3,
-    name: 'Kimberly W.',
+    name: 'Sandra L.',
     rating: 5,
     date: 'Recent',
-    text: "The food was really good here. We were staying at a hotel nearby and decided to give this place a try — so glad we did! We had Pad Thai, Pad See Ew, garlic pepper chicken, Tom Yum soup, and Tom Kha Gai. All tasted terrific. I wish we lived closer so we could come here more often.",
+    text: "Finally a hibachi spot on this side of town that doesn't disappoint. The Surf & Turf combo was worth every penny. Great vibe, friendly staff, fast service.",
     source: 'Yelp',
   },
 ];
 
-// ── Featured dishes ── Real DE Thai Kitchen 2 photos ─────────────────────
+// ── Featured dishes ── Using El Fuego Picante food photos as placeholders ───
 const featuredDishes = [
   {
-    name: 'Pad Thai',
-    description: 'Wok-tossed rice noodles with egg, peanuts & tamarind sauce',
-    price: '$15.95',
-    image: '/images/gallery/Pad Thai.jpg',
+    name: 'Steak & Shrimp Hibachi',
+    description: 'Grilled to order with garlic butter, house fried rice & seasonal vegetables',
+    price: '$24.99',
+    image: '/images/gallery/hibachi-platter-1.webp',
   },
   {
-    name: 'Kao Soi',
-    description: 'Northern Thai curry noodle soup with crispy egg noodles & coconut milk',
-    price: '$16.95',
-    image: '/images/gallery/Kao Soi 1.jpg',
+    name: 'Hibachi Bowl',
+    description: 'Your choice of protein over steamed rice with house teriyaki glaze',
+    price: '$18.99',
+    image: '/images/gallery/hibachi-bowl-1.webp',
   },
   {
-    name: 'Mango Sticky Rice',
-    description: 'Sweet sticky rice with fresh mango & coconut cream',
-    price: '$9.95',
-    image: '/images/gallery/Mango Sticky Rice 1.jpg',
+    name: 'Surf & Turf Combo',
+    description: 'Filet & jumbo shrimp with fried rice, noodles & three dipping sauces',
+    price: '$28.99',
+    image: '/images/gallery/hibachi-combo.jpg',
   },
 ];
 
-// Gallery preview — 6 real photos from DE Thai Kitchen 2
+// Gallery preview — 4 food photos (expand as real hibachi photos arrive)
 const galleryPreviews = [
-  { src: '/images/gallery/Boat Noodle, Crying tiger, pad thai shrimnp.jpg', alt: 'DE Thai Kitchen 2 spread', tall: true  },
-  { src: '/images/gallery/Chicken Satay 1.jpg',   alt: 'Chicken Satay',   tall: false },
-  { src: '/images/gallery/Interior Ambiance.jpg', alt: 'Restaurant interior', tall: false },
-  { src: '/images/gallery/Papaya Salad.jpg',      alt: 'Papaya Salad',    tall: false },
-  { src: '/images/gallery/Curry, Rice, Noodle.jpg', alt: 'Curry dishes',  tall: true  },
-  { src: '/images/gallery/DE after dark.jpg',     alt: 'DE Thai at night', tall: false },
+  { src: '/images/gallery/hibachi-platter-1.webp', alt: 'Steak & shrimp hibachi platter', tall: true  },
+  { src: '/images/gallery/hibachi-bowl-1.webp',    alt: 'Hibachi rice bowl',               tall: false },
+  { src: '/images/gallery/hibachi-combo.jpg',      alt: 'Surf & turf combo plate',         tall: false },
+  { src: '/images/gallery/hibachi-platter-2.jpg',  alt: 'Hibachi platter no sauce',        tall: false },
 ];
 
 const YelpIcon = () => (
@@ -78,7 +76,7 @@ function StarRating({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className={`h-4 w-4 ${i < rating ? 'fill-[#C9963C] text-[#C9963C]' : 'text-gray-300'}`}
+          className={`h-4 w-4 ${i < rating ? 'fill-[#e8420a] text-[#e8420a]' : 'text-gray-600'}`}
         />
       ))}
     </div>
@@ -93,34 +91,46 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative h-screen min-h-[600px] flex items-end">
         <Image
-          src="/images/gallery/Mural.jpg"
-          alt="DE Thai Kitchen 2 restaurant mural"
+          src="/images/gallery/mural.png"
+          alt="El Fuego Hibachi restaurant mural"
           fill
           priority
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 hero-overlay" />
+        {/* Dark gradient so text pops over the food photo */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
+
+        {/* Logo in top-left corner */}
+        <div className="absolute top-6 left-6 z-20">
+          <Image
+            src="/images/logo.jpg"
+            alt="El Fuego Hibachi logo"
+            width={72}
+            height={72}
+            className="rounded-full object-contain"
+          />
+        </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 md:pb-28">
-          <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-4">
-            Authentic · Traditional · Heartfelt
+          <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-4">
+            Las Vegas · Wyoming Ave · Hibachi
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold leading-tight max-w-3xl">
-            A Taste of
+            The Flame
             <br />
-            <span className="text-[#C9963C]">Thailand</span>,
+            <span className="text-[#e8420a]">Is Always</span>
             <br />
-            at Home.
+            On.
           </h1>
           <p className="mt-6 text-white/80 text-lg sm:text-xl max-w-xl leading-relaxed">
-            Family recipes passed down through generations, crafted fresh every day
-            with the finest ingredients.
+            From the team behind El Fuego Picante — now grilling hibachi fresh to order
+            in the heart of Las Vegas.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/menu"
-              className="inline-flex items-center gap-2 bg-[#8B1A1A] hover:bg-[#A52020] text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
+              className="inline-flex items-center gap-2 bg-[#e8420a] hover:bg-[#cc3a09] text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
             >
               View Our Menu <ArrowRight className="h-5 w-5" />
             </Link>
@@ -128,7 +138,7 @@ export default function HomePage() {
               href="/contact"
               className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-all duration-200 text-base"
             >
-              Reserve a Table
+              Get Directions
             </Link>
           </div>
         </div>
@@ -137,29 +147,31 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  QUICK INFO BAR                                            */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="bg-[#1C0F07] text-white py-6">
+      <section className="bg-[#0f0f0f] border-t border-white/10 text-white py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-3">
-              <MapPin className="h-5 w-5 text-[#C9963C] shrink-0" />
+              <MapPin className="h-5 w-5 text-[#e8420a] shrink-0" />
               <div>
                 <p className="text-xs text-white/50 uppercase tracking-wider">Location</p>
-                <p className="text-sm text-white/90 font-medium">8174 S Las Vegas Blvd Ste 108, Las Vegas NV</p>
+                <p className="text-sm text-white/90 font-medium">105 W Wyoming Ave, Las Vegas, NV 89102</p>
               </div>
             </div>
             <div className="flex items-center justify-center sm:justify-start gap-3">
-              <Clock className="h-5 w-5 text-[#C9963C] shrink-0" />
+              <Clock className="h-5 w-5 text-[#e8420a] shrink-0" />
               <div>
-                <p className="text-xs text-white/50 uppercase tracking-wider">Hours Today</p>
-                <p className="text-sm text-white/90 font-medium">11:00 AM – 9:00 PM Daily</p>
+                <p className="text-xs text-white/50 uppercase tracking-wider">Hours</p>
+                <p className="text-sm text-white/90 font-medium">
+                  Mon–Thu 11am–9pm · Fri–Sat 11am–10pm · Sun 12pm–8pm
+                </p>
               </div>
             </div>
             <div className="flex items-center justify-center sm:justify-start gap-3">
-              <Phone className="h-5 w-5 text-[#C9963C] shrink-0" />
+              <Phone className="h-5 w-5 text-[#e8420a] shrink-0" />
               <div>
-                <p className="text-xs text-white/50 uppercase tracking-wider">Reservations</p>
-                <a href="tel:+17029989475" className="text-sm text-white/90 font-medium hover:text-[#C9963C] transition-colors">
-                  (702) 998-9475
+                <p className="text-xs text-white/50 uppercase tracking-wider">Call Us</p>
+                <a href="tel:+17025825132" className="text-sm text-white/90 font-medium hover:text-[#e8420a] transition-colors">
+                  (702) 582-5132
                 </a>
               </div>
             </div>
@@ -170,23 +182,28 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  FEATURED DISHES                                           */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#FFFDF9]">
+      <section className="py-20 lg:py-28 bg-[#111111]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-3">
-              Chef's Selection
+            <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-3">
+              Off the Grill
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold mb-4">
               Guest Favorites
             </h2>
-            <div className="gold-divider max-w-xs mx-auto" />
+            {/* Flame divider */}
+            <div className="flex items-center justify-center gap-3 mt-4">
+              <div className="h-px w-16 bg-[#e8420a]/40" />
+              <span className="text-[#e8420a] text-lg">🔥</span>
+              <div className="h-px w-16 bg-[#e8420a]/40" />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {featuredDishes.map((dish) => (
               <div
                 key={dish.name}
-                className="group rounded-2xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300"
+                className="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-[#e8420a]/30 shadow-md hover:shadow-xl transition-all duration-300"
               >
                 <div className="img-zoom-wrap aspect-[4/3] relative">
                   <Image
@@ -199,10 +216,10 @@ export default function HomePage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-serif text-xl font-bold text-[#1C0F07]">{dish.name}</h3>
-                    <span className="shrink-0 text-[#8B1A1A] font-semibold text-sm mt-1">{dish.price}</span>
+                    <h3 className="font-serif text-xl font-bold text-white">{dish.name}</h3>
+                    <span className="shrink-0 text-[#e8420a] font-semibold text-sm mt-1">{dish.price}</span>
                   </div>
-                  <p className="mt-2 text-[#5C3D28]/70 text-sm leading-relaxed">{dish.description}</p>
+                  <p className="mt-2 text-white/50 text-sm leading-relaxed">{dish.description}</p>
                 </div>
               </div>
             ))}
@@ -211,7 +228,7 @@ export default function HomePage() {
           <div className="text-center mt-12">
             <Link
               href="/menu"
-              className="inline-flex items-center gap-2 text-[#8B1A1A] font-semibold hover:text-[#A52020] transition-colors duration-200 text-base"
+              className="inline-flex items-center gap-2 text-[#e8420a] font-semibold hover:text-[#ff5520] transition-colors duration-200 text-base"
             >
               Explore the Full Menu <ChevronRight className="h-5 w-5" />
             </Link>
@@ -222,31 +239,31 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  OUR STORY TEASER                                          */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#1C0F07] overflow-hidden">
+      <section className="py-20 lg:py-28 bg-[#0a0a0a] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-4">
+              <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-4">
                 Our Story
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold leading-snug mb-6">
-                Four Regions of Thailand,
+                From the Streets
                 <br />
-                <span className="text-[#C9963C]">One Kitchen</span> in Las Vegas.
+                <span className="text-[#e8420a]">to the Grill.</span>
               </h2>
               <p className="text-white/70 text-base sm:text-lg leading-relaxed mb-4">
-                Chef and owner Jompon Chotikamars grew up crossing Thailand — Bangkok street food,
-                his father's southern cooking from Trang, Isaan summers in Roi Et, and the northern
-                flavors of Lampang near Chiang Mai.
+                El Fuego started as a food truck — a passion project built on fire, flavor, and late
+                nights feeding the city. El Fuego Picante proved that Las Vegas was hungry for something
+                real.
               </p>
-              <p className="text-white/55 text-base leading-relaxed mb-8">
-                He learned to cook at age five. His grandmother walked him through the local market
-                every morning before school. DE Thai Kitchen 2 is what happens when a lifetime of
-                regional Thai cooking lands in Las Vegas.
+              <p className="text-white/50 text-base leading-relaxed mb-8">
+                El Fuego Hibachi is the next chapter. A sit-down experience built on the same obsession
+                with quality and heat — hibachi cooked to order, every plate made with intention.
+                Same fire. New flame.
               </p>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 bg-[#C9963C] hover:bg-[#B8852E] text-[#1C0F07] font-semibold px-7 py-3.5 rounded-full transition-colors duration-200"
+                className="inline-flex items-center gap-2 bg-[#e8420a] hover:bg-[#cc3a09] text-white font-semibold px-7 py-3.5 rounded-full transition-colors duration-200"
               >
                 Read Our Full Story <ArrowRight className="h-4 w-4" />
               </Link>
@@ -256,17 +273,17 @@ export default function HomePage() {
             <div className="relative h-[400px] lg:h-[520px]">
               <div className="img-zoom-wrap absolute inset-0 rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/gallery/Ambiance 3.jpg"
-                  alt="Restaurant interior with warm lighting"
+                  src="/images/gallery/hibachi-platter-2.jpg"
+                  alt="El Fuego hibachi platter up close"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1C0F07]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
               </div>
-              <div className="absolute bottom-6 left-6 right-6 bg-[#1C0F07]/90 backdrop-blur-sm rounded-xl p-5 border border-[#C9963C]/30">
-                <p className="font-serif text-[#C9963C] text-lg font-bold mb-1">"Every dish comes from a real place."</p>
-                <p className="text-white/60 text-sm">— Jompon Chotikamars, Chef & Owner</p>
+              <div className="absolute bottom-6 left-6 right-6 bg-black/85 backdrop-blur-sm rounded-xl p-5 border border-[#e8420a]/30">
+                <p className="font-serif text-[#e8420a] text-lg font-bold mb-1">"Every plate gets the same fire."</p>
+                <p className="text-white/60 text-sm">— El Fuego Hibachi, Las Vegas</p>
               </div>
             </div>
           </div>
@@ -276,18 +293,18 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  REVIEWS                                                   */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#FEF3E2]">
+      <section className="py-20 lg:py-28 bg-[#111111]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="text-[#8B1A1A] text-sm font-medium tracking-[0.3em] uppercase mb-3">
+            <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-3">
               What Guests Say
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold mb-4">
-              Loved by the Community
+            <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold mb-4">
+              The People Have Spoken
             </h2>
             <div className="flex items-center justify-center gap-2 mt-4">
               <StarRating rating={5} />
-              <span className="text-[#1C0F07]/55 text-sm font-medium">4.9 out of 5 · 300+ reviews</span>
+              <span className="text-white/40 text-sm font-medium">5.0 · New &amp; Climbing</span>
             </div>
           </div>
 
@@ -295,18 +312,18 @@ export default function HomePage() {
             {reviews.map((review) => (
               <div
                 key={review.id}
-                className="bg-white rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col"
+                className="bg-[#1a1a1a] border border-white/5 rounded-2xl p-7 shadow-sm hover:border-[#e8420a]/20 transition-all duration-300 flex flex-col"
               >
                 <StarRating rating={review.rating} />
-                <p className="mt-4 text-[#1C0F07]/75 text-sm leading-relaxed flex-1 italic">
+                <p className="mt-4 text-white/60 text-sm leading-relaxed flex-1 italic">
                   "{review.text}"
                 </p>
-                <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-[#1C0F07] text-sm">{review.name}</p>
-                    <p className="text-[#1C0F07]/40 text-xs">{review.date}</p>
+                    <p className="font-semibold text-white text-sm">{review.name}</p>
+                    <p className="text-white/30 text-xs">{review.date}</p>
                   </div>
-                  <span className="text-xs font-medium text-[#8B1A1A] bg-[#8B1A1A]/10 px-3 py-1 rounded-full">
+                  <span className="text-xs font-medium text-[#e8420a] bg-[#e8420a]/10 px-3 py-1 rounded-full">
                     {review.source}
                   </span>
                 </div>
@@ -322,7 +339,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 bg-[#D32323] hover:bg-[#BF1E1E] text-white font-semibold px-8 py-4 rounded-full transition-colors duration-200 text-sm"
             >
               <YelpIcon />
-              Read All Reviews on Yelp
+              Find Us on Yelp
             </a>
           </div>
         </div>
@@ -331,13 +348,13 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  GALLERY PREVIEW                                           */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#FFFDF9]">
+      <section className="py-20 lg:py-28 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-[#C9963C] text-sm font-medium tracking-[0.3em] uppercase mb-3">
-              Experience
+            <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-3">
+              Fresh Off the Flame
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#1C0F07] font-bold">
+            <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold">
               See it to believe it
             </h2>
           </div>
@@ -346,7 +363,7 @@ export default function HomePage() {
             {galleryPreviews.map((photo, i) => (
               <div
                 key={i}
-                className={`img-zoom-wrap relative rounded-xl overflow-hidden ${
+                className={`img-zoom-wrap relative rounded-xl overflow-hidden border border-white/5 ${
                   photo.tall ? 'row-span-2' : ''
                 }`}
                 style={{ height: photo.tall ? '420px' : '200px' }}
@@ -361,15 +378,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-
-          <div className="text-center mt-10">
-            <Link
-              href="/gallery"
-              className="inline-flex items-center gap-2 text-[#8B1A1A] font-semibold hover:text-[#A52020] transition-colors duration-200"
-            >
-              View Full Gallery <ChevronRight className="h-5 w-5" />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -378,33 +386,38 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       <section className="relative py-24 overflow-hidden">
         <Image
-          src="/images/gallery/DE at night.jpg"
-          alt="Restaurant ambiance"
+          src="/images/gallery/hibachi-bowl-1.webp"
+          alt="El Fuego Hibachi bowl"
           fill
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-[#1C0F07]/82" />
+        <div className="absolute inset-0 bg-black/85" />
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-4">
+            Come Eat
+          </p>
           <h2 className="font-serif text-4xl sm:text-5xl text-white font-bold mb-4">
-            Ready for an Unforgettable Evening?
+            Ready to Feel the Heat?
           </h2>
-          <p className="text-white/70 text-lg mb-8">
-            Reserve your table and let us take care of the rest.
+          <p className="text-white/60 text-lg mb-8">
+            Walk in, call ahead, or hit us on Google Maps.
+            105 W Wyoming Ave, Las Vegas, NV 89102.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#C9963C] hover:bg-[#B8852E] text-[#1C0F07] font-bold px-8 py-4 rounded-full transition-colors duration-200"
-            >
-              Make a Reservation
-            </Link>
             <a
-              href="tel:+17029989475"
-              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-colors duration-200"
+              href="tel:+17025825132"
+              className="inline-flex items-center gap-2 bg-[#e8420a] hover:bg-[#cc3a09] text-white font-bold px-8 py-4 rounded-full transition-colors duration-200"
             >
               <Phone className="h-4 w-4" />
-              (702) 998-9475
+              (702) 582-5132
+            </a>
+            <a
+              href="mailto:elfuegopicante@gmail.com"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-full border border-white/20 transition-colors duration-200"
+            >
+              <Mail className="h-4 w-4" />
+              Email Us
             </a>
           </div>
         </div>

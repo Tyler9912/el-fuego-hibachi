@@ -3,10 +3,10 @@ import type { Metadata, Viewport } from 'next';
 import { Manrope, Playfair_Display } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'DE Thai Kitchen 2 | Authentic Thai Cuisine — Las Vegas',
+  title: 'El Fuego Hibachi | Fresh Off the Flame — Las Vegas',
   description:
-    'Authentic Thai food in Las Vegas. Fresh ingredients, bold flavors, and warm hospitality at DE Thai Kitchen 2 on Las Vegas Blvd S.',
-  keywords: 'Thai restaurant Las Vegas, DE Thai Kitchen 2, Thai food Las Vegas, authentic Thai cuisine',
+    'Hibachi cooked to order in Las Vegas. Steak, shrimp, surf & turf — every plate gets the same fire. 105 W Wyoming Ave, Las Vegas, NV 89102.',
+  keywords: 'hibachi Las Vegas, El Fuego Hibachi, hibachi restaurant Las Vegas, Japanese grill Las Vegas, steak and shrimp Las Vegas',
 };
 
 export const viewport: Viewport = {
@@ -32,7 +32,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
-      <body className="min-h-[100dvh] bg-[#FFFDF9] text-[#1C0F07] antialiased">
+      <body className="min-h-[100dvh] bg-[#0a0a0a] text-white antialiased">
         {children}
       </body>
     </html>

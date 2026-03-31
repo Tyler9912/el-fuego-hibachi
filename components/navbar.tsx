@@ -6,7 +6,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, UtensilsCrossed } from 'lucide-react';
+import { Menu, X, Flame } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '/',        label: 'Home'      },
@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact'   },
 ];
 
-const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
+const YELP_URL = 'https://www.yelp.com/search?find_desc=El+Fuego+Hibachi&find_loc=Las+Vegas+NV';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled]   = useState(false);
@@ -42,7 +42,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         solidBg
-          ? 'bg-[#1C0F07]/95 backdrop-blur-sm shadow-lg'
+          ? 'bg-[#0a0a0a]/95 backdrop-blur-sm shadow-lg'
           : 'bg-transparent'
       }`}
     >
@@ -51,9 +51,9 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <UtensilsCrossed className="h-6 w-6 text-[#C9963C] group-hover:rotate-12 transition-transform duration-300" />
+            <Flame className="h-6 w-6 text-[#e8420a] group-hover:scale-110 transition-transform duration-300" />
             <span className="font-serif text-xl font-bold text-white tracking-wide">
-              DE Thai Kitchen 2
+              El Fuego Hibachi
             </span>
           </Link>
 
@@ -65,7 +65,7 @@ export default function Navbar() {
                 href={href}
                 className={`text-sm font-medium tracking-wide transition-colors duration-200 ${
                   pathname === href
-                    ? 'text-[#C9963C]'
+                    ? 'text-[#e8420a]'
                     : 'text-white/80 hover:text-white'
                 }`}
               >
@@ -86,7 +86,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/contact"
-              className="text-sm font-semibold bg-[#8B1A1A] hover:bg-[#A52020] text-white px-5 py-2.5 rounded-full transition-colors duration-200"
+              className="text-sm font-semibold bg-[#e8420a] hover:bg-[#cc3a09] text-white px-5 py-2.5 rounded-full transition-colors duration-200"
             >
               Reserve a Table
             </Link>
@@ -105,7 +105,7 @@ export default function Navbar() {
 
       {/* Mobile dropdown */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 bg-[#1C0F07]/98 backdrop-blur-sm ${
+        className={`md:hidden overflow-hidden transition-all duration-300 bg-[#0a0a0a]/98 backdrop-blur-sm ${
           mobileOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -115,7 +115,7 @@ export default function Navbar() {
               key={href}
               href={href}
               className={`block py-3 text-base font-medium border-b border-white/10 transition-colors duration-200 ${
-                pathname === href ? 'text-[#C9963C]' : 'text-white/80 hover:text-white'
+                pathname === href ? 'text-[#e8420a]' : 'text-white/80 hover:text-white'
               }`}
             >
               {label}

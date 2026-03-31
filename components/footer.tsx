@@ -1,9 +1,13 @@
-// Footer — restaurant info, links, hours, and Yelp button
+// Footer — El Fuego Hibachi info, links, hours, and Google Maps embed
 
 import Link from 'next/link';
-import { UtensilsCrossed, MapPin, Phone, Clock } from 'lucide-react';
+import { Flame, MapPin, Phone, Clock, Mail } from 'lucide-react';
 
-const YELP_URL = 'https://www.bing.com/search?pglt=393&PC=U523&q=dethaikitcchen2&FORM=ANNTA1';
+const YELP_URL = 'https://www.yelp.com/search?find_desc=El+Fuego+Hibachi&find_loc=Las+Vegas+NV';
+
+// Google Maps embed for 105 W Wyoming Ave, Las Vegas, NV 89102 — no API key needed
+const MAP_EMBED_URL =
+  'https://maps.google.com/maps?q=105+W+Wyoming+Ave,+Las+Vegas,+NV+89102&output=embed';
 
 const YelpIcon = () => (
   <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -13,29 +17,40 @@ const YelpIcon = () => (
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1C0F07] text-white">
-      {/* Gold accent line */}
-      <div className="h-px bg-gradient-to-r from-transparent via-[#C9963C] to-transparent" />
+    <footer className="bg-[#0a0a0a] text-white">
+      {/* Orange accent line */}
+      <div className="h-px bg-gradient-to-r from-transparent via-[#e8420a] to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
           {/* Brand */}
-          <div className="lg:col-span-1">
+          <div>
             <div className="flex items-center gap-2 mb-4">
-              <UtensilsCrossed className="h-6 w-6 text-[#C9963C]" />
-              <span className="font-serif text-xl font-bold">DE Thai Kitchen 2</span>
+              <Flame className="h-6 w-6 text-[#e8420a]" />
+              <span className="font-serif text-xl font-bold">El Fuego Hibachi</span>
             </div>
-            <p className="text-white/55 text-sm leading-relaxed">
-              Authentic Thai food in the heart of Las Vegas.
-              Bold flavors, fresh ingredients, and warm hospitality every day.
+            <p className="text-white/50 text-sm leading-relaxed mb-5">
+              Hibachi cooked to order in Las Vegas. Every plate gets the same fire —
+              from the team behind El Fuego Picante.
             </p>
+            <a
+              href={YELP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#D32323] hover:bg-[#BF1E1E] text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors duration-200"
+            >
+              <YelpIcon />
+              Find Us on Yelp
+            </a>
           </div>
 
           {/* Quick links */}
           <div>
-            <h4 className="font-serif text-[#C9963C] font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <h4 className="text-[#e8420a] font-semibold mb-4 uppercase tracking-wider text-xs">
+              Quick Links
+            </h4>
+            <ul className="space-y-2 mb-8">
               {[
                 { href: '/',        label: 'Home'      },
                 { href: '/menu',    label: 'Our Menu'  },
@@ -46,62 +61,89 @@ export default function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-white/55 hover:text-[#C9963C] text-sm transition-colors duration-200"
+                    className="text-white/50 hover:text-[#e8420a] text-sm transition-colors duration-200"
                   >
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
 
-          {/* Hours */}
-          <div>
-            <h4 className="font-serif text-[#C9963C] font-semibold mb-4">Hours</h4>
-            <ul className="space-y-3 text-sm text-white/55">
+            <h4 className="text-[#e8420a] font-semibold mb-3 uppercase tracking-wider text-xs">
+              Hours
+            </h4>
+            <ul className="space-y-1.5 text-sm text-white/50">
               <li className="flex items-start gap-2">
-                <Clock className="h-4 w-4 mt-0.5 text-[#C9963C] shrink-0" />
+                <Clock className="h-4 w-4 mt-0.5 text-[#e8420a] shrink-0" />
                 <div>
-                  <p className="text-white/80 font-medium">Daily</p>
+                  <p className="text-white/80 font-medium">Mon – Thu</p>
                   <p>11:00 AM – 9:00 PM</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <Clock className="h-4 w-4 mt-0.5 text-[#e8420a] shrink-0" />
+                <div>
+                  <p className="text-white/80 font-medium">Fri – Sat</p>
+                  <p>11:00 AM – 10:00 PM</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <Clock className="h-4 w-4 mt-0.5 text-[#e8420a] shrink-0" />
+                <div>
+                  <p className="text-white/80 font-medium">Sunday</p>
+                  <p>12:00 PM – 8:00 PM</p>
                 </div>
               </li>
             </ul>
           </div>
 
-          {/* Contact + Yelp */}
+          {/* Contact */}
           <div>
-            <h4 className="font-serif text-[#C9963C] font-semibold mb-4">Find Us</h4>
-            <ul className="space-y-3 text-sm text-white/55">
+            <h4 className="text-[#e8420a] font-semibold mb-4 uppercase tracking-wider text-xs">
+              Find Us
+            </h4>
+            <ul className="space-y-3 text-sm text-white/50 mb-6">
               <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 text-[#C9963C] shrink-0" />
-                <span>8174 S Las Vegas Blvd Ste 108<br />Las Vegas, NV 89123</span>
+                <MapPin className="h-4 w-4 mt-0.5 text-[#e8420a] shrink-0" />
+                <span>
+                  105 W Wyoming Ave<br />
+                  Las Vegas, NV 89102
+                </span>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-[#C9963C] shrink-0" />
-                <a href="tel:+17029989475" className="hover:text-[#C9963C] transition-colors">
-                  (702) 998-9475
+                <Phone className="h-4 w-4 text-[#e8420a] shrink-0" />
+                <a href="tel:+17025825132" className="hover:text-[#e8420a] transition-colors">
+                  (702) 582-5132
                 </a>
               </li>
-              <li className="pt-2">
-                <a
-                  href={YELP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#D32323] hover:bg-[#BF1E1E] text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors duration-200"
-                >
-                  <YelpIcon />
-                  Read our Yelp Reviews
+              <li className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#e8420a] shrink-0" />
+                <a href="mailto:elfuegopicante@gmail.com" className="hover:text-[#e8420a] transition-colors">
+                  elfuegopicante@gmail.com
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
+        {/* Google Maps embed — full width below the 3 columns */}
+        <div className="mt-10 rounded-xl overflow-hidden border border-white/10" style={{ height: '300px' }}>
+          <iframe
+            src={MAP_EMBED_URL}
+            width="100%"
+            height="300"
+            style={{ border: 0, display: 'block' }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="El Fuego Hibachi location — 105 W Wyoming Ave, Las Vegas, NV 89102"
+          />
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/35">
-          <p>© {new Date().getFullYear()} DE Thai Kitchen 2. All rights reserved.</p>
-          <p>Las Vegas, NV</p>
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/30">
+          <p>© {new Date().getFullYear()} El Fuego Hibachi. All rights reserved.</p>
+          <p>105 W Wyoming Ave · Las Vegas, NV 89102</p>
         </div>
       </div>
     </footer>

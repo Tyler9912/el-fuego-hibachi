@@ -1,7 +1,6 @@
 // Home page — hero, info bar, featured dishes, story teaser, reviews, gallery preview, CTA
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { Star, MapPin, Clock, Phone, ArrowRight, ChevronRight, Mail } from 'lucide-react';
 
 const YELP_URL = 'https://www.yelp.com/search?find_desc=El+Fuego+Hibachi&find_loc=Las+Vegas+NV';
@@ -34,24 +33,24 @@ const reviews = [
   },
 ];
 
-// ── Featured dishes ── Using El Fuego Picante food photos as placeholders ───
+// ── Featured dishes ── Real El Fuego Hibachi menu items ─────────────────────
 const featuredDishes = [
   {
-    name: 'Steak & Shrimp Hibachi',
-    description: 'Grilled to order with garlic butter, house fried rice & seasonal vegetables',
-    price: '$24.99',
+    name: 'King Kong Special',
+    description: 'Filet Mignon, Lobster Tail, Shrimp & Scallops — the full experience. All plates served with fried rice & fresh vegetables.',
+    price: 'Ask for price',
     image: '/images/gallery/hibachi-platter-1.webp',
   },
   {
-    name: 'Hibachi Bowl',
-    description: 'Your choice of protein over steamed rice with house teriyaki glaze',
-    price: '$18.99',
+    name: 'Hibachi Duo',
+    description: 'Choose any 2 proteins: NY Steak, Filet Mignon, Lobster Tail, Salmon, Scallops, or Shrimp. Served with fried rice & vegetables.',
+    price: 'Varies by protein',
     image: '/images/gallery/hibachi-bowl-1.webp',
   },
   {
-    name: 'Surf & Turf Combo',
-    description: 'Filet & jumbo shrimp with fried rice, noodles & three dipping sauces',
-    price: '$28.99',
+    name: 'Yakisoba Noodle Bowl',
+    description: 'Savory Japanese-style stir-fried noodles with your choice of Veggie, Chicken, Steak, Shrimp, or Scallops. Try the Drunken Noodles 🌶️',
+    price: 'Varies by protein',
     image: '/images/gallery/hibachi-combo.jpg',
   },
 ];
@@ -128,18 +127,20 @@ export default function HomePage() {
             in the heart of Las Vegas.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/menu"
+            <a
+              href="#dishes"
               className="inline-flex items-center gap-2 bg-[#e8420a] hover:bg-[#cc3a09] text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
             >
               View Our Menu <ArrowRight className="h-5 w-5" />
-            </Link>
-            <Link
-              href="/contact"
+            </a>
+            <a
+              href="https://maps.google.com/maps?q=105+W+Wyoming+Ave,+Las+Vegas,+NV+89102"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-all duration-200 text-base"
             >
               Get Directions
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -182,7 +183,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  FEATURED DISHES                                           */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#111111]">
+      <section id="dishes" className="py-20 lg:py-28 bg-[#111111]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-3">
@@ -226,12 +227,12 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-12">
-            <Link
-              href="/menu"
+            <a
+              href="tel:+17025825132"
               className="inline-flex items-center gap-2 text-[#e8420a] font-semibold hover:text-[#ff5520] transition-colors duration-200 text-base"
             >
-              Explore the Full Menu <ChevronRight className="h-5 w-5" />
-            </Link>
+              Call to ask about pricing <ChevronRight className="h-5 w-5" />
+            </a>
           </div>
         </div>
       </section>
@@ -261,12 +262,12 @@ export default function HomePage() {
                 with quality and heat — hibachi cooked to order, every plate made with intention.
                 Same fire. New flame.
               </p>
-              <Link
-                href="/about"
+              <a
+                href="tel:+17025825132"
                 className="inline-flex items-center gap-2 bg-[#e8420a] hover:bg-[#cc3a09] text-white font-semibold px-7 py-3.5 rounded-full transition-colors duration-200"
               >
-                Read Our Full Story <ArrowRight className="h-4 w-4" />
-              </Link>
+                Call Us <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
 
             {/* Photo with floating quote */}
@@ -293,7 +294,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  REVIEWS                                                   */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#111111]">
+      <section id="reviews" className="py-20 lg:py-28 bg-[#111111]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-3">
@@ -348,7 +349,7 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════════════ */}
       {/*  GALLERY PREVIEW                                           */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <section className="py-20 lg:py-28 bg-[#0a0a0a]">
+      <section id="gallery" className="py-20 lg:py-28 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-[#e8420a] text-sm font-medium tracking-[0.3em] uppercase mb-3">

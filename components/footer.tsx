@@ -1,6 +1,5 @@
 // Footer — El Fuego Hibachi info, links, hours, and Google Maps embed
 
-import Link from 'next/link';
 import { Flame, MapPin, Phone, Clock, Mail } from 'lucide-react';
 
 const YELP_URL = 'https://www.yelp.com/search?find_desc=El+Fuego+Hibachi&find_loc=Las+Vegas+NV';
@@ -52,19 +51,18 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 mb-8">
               {[
-                { href: '/',        label: 'Home'      },
-                { href: '/menu',    label: 'Our Menu'  },
-                { href: '/about',   label: 'Our Story' },
-                { href: '/gallery', label: 'Gallery'   },
-                { href: '/contact', label: 'Contact'   },
+                { href: '#',        label: 'Home'     },
+                { href: '#dishes',  label: 'Menu'     },
+                { href: '#reviews', label: 'Reviews'  },
+                { href: '#gallery', label: 'Photos'   },
               ].map(({ href, label }) => (
                 <li key={href}>
-                  <Link
+                  <a
                     href={href}
                     className="text-white/50 hover:text-[#e8420a] text-sm transition-colors duration-200"
                   >
                     {label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

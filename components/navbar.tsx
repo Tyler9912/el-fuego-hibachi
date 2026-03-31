@@ -1,95 +1,79 @@
 'use client';
 
 // Navbar — sticky, transparent over the hero, becomes solid on scroll.
-// Collapses to a hamburger menu on mobile.
+// Single-page site — all links are anchor scrolls or external.
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Flame } from 'lucide-react';
 
 const NAV_LINKS = [
-  { href: '/',        label: 'Home'      },
-  { href: '/menu',    label: 'Menu'      },
-  { href: '/about',   label: 'Our Story' },
-  { href: '/gallery', label: 'Gallery'   },
-  { href: '/contact', label: 'Contact'   },
+  { href: '#dishes',  label: 'Menu'     },
+  { href: '#reviews', label: 'Reviews'  },
+  { href: '#gallery', label: 'Photos'   },
 ];
 
-const YELP_URL = 'https://www.yelp.com/search?find_desc=El+Fuego+Hibachi&find_loc=Las+Vegas+NV';
-
 export default function Navbar() {
-  const [isScrolled, setIsScrolled]   = useState(false);
-  const [mobileOpen, setMobileOpen]   = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
-  // Turn solid once user scrolls past the top section
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu on navigation
   useEffect(() => { setMobileOpen(false); }, [pathname]);
 
-  const isHome = pathname === '/';
-  // On the home page the bar starts transparent (over hero photo),
-  // then solidifies as the user scrolls. Elsewhere it's always solid.
-  const solidBg = !isHome || isScrolled || mobileOpen;
+  const solidBg = isScrolled || mobileOpen;
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        solidBg
-          ? 'bg-[#0a0a0a]/95 backdrop-blur-sm shadow-lg'
-          : 'bg-transparent'
+        solidBg ? 'bg-[#0a0a0a]/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
+          <a href="#" className="flex items-center gap-2 group">
             <Flame className="h-6 w-6 text-[#e8420a] group-hover:scale-110 transition-transform duration-300" />
             <span className="font-serif text-xl font-bold text-white tracking-wide">
               El Fuego Hibachi
             </span>
-          </Link>
+          </a>
 
-          {/* Desktop nav links */}
+          {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map(({ href, label }) => (
-              <Link
+              <a
                 key={href}
                 href={href}
-                className={`text-sm font-medium tracking-wide transition-colors duration-200 ${
-                  pathname === href
-                    ? 'text-[#e8420a]'
-                    : 'text-white/80 hover:text-white'
-                }`}
+                className="text-sm font-medium tracking-wide text-white/80 hover:text-white transition-colors duration-200"
               >
                 {label}
-              </Link>
+              </a>
             ))}
           </div>
 
-          {/* Desktop CTAs */}
+          {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href={YELP_URL}
+              href="https://maps.google.com/maps?q=105+W+Wyoming+Ave,+Las+Vegas,+NV+89102"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-white/80 hover:text-white border border-white/30 hover:border-white/60 px-4 py-2 rounded-full transition-all duration-200"
             >
-              Yelp Reviews
+              Directions
             </a>
-            <Link
-              href="/contact"
+            <a
+              href="tel:+17025825132"
               className="text-sm font-semibold bg-[#e8420a] hover:bg-[#cc3a09] text-white px-5 py-2.5 rounded-full transition-colors duration-200"
             >
-              Reserve a Table
-            </Link>
+              (702) 582-5132
+            </a>
           </div>
 
           {/* Mobile hamburger */}
@@ -97,6 +81,7 @@ export default function Navbar() {
             className="md:hidden p-2 text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -111,31 +96,30 @@ export default function Navbar() {
       >
         <div className="px-6 pt-2 pb-8 space-y-1">
           {NAV_LINKS.map(({ href, label }) => (
-            <Link
+            <a
               key={href}
               href={href}
-              className={`block py-3 text-base font-medium border-b border-white/10 transition-colors duration-200 ${
-                pathname === href ? 'text-[#e8420a]' : 'text-white/80 hover:text-white'
-              }`}
+              onClick={() => setMobileOpen(false)}
+              className="block py-3 text-base font-medium border-b border-white/10 text-white/80 hover:text-white transition-colors duration-200"
             >
               {label}
-            </Link>
+            </a>
           ))}
           <div className="pt-4 flex flex-col gap-3">
             <a
-              href={YELP_URL}
+              href="https://maps.google.com/maps?q=105+W+Wyoming+Ave,+Las+Vegas,+NV+89102"
               target="_blank"
               rel="noopener noreferrer"
               className="text-center text-sm font-medium text-white border border-white/30 px-4 py-2.5 rounded-full"
             >
-              Yelp Reviews
+              Get Directions
             </a>
-            <Link
-              href="/contact"
-              className="text-center text-sm font-semibold bg-[#8B1A1A] text-white px-4 py-2.5 rounded-full"
+            <a
+              href="tel:+17025825132"
+              className="text-center text-sm font-semibold bg-[#e8420a] text-white px-4 py-2.5 rounded-full"
             >
-              Reserve a Table
-            </Link>
+              Call (702) 582-5132
+            </a>
           </div>
         </div>
       </div>
